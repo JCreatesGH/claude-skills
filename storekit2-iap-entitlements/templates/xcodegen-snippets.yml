@@ -1,0 +1,116 @@
+# XcodeGen fragments for StoreKit testing. Not a complete project.yml: copy the parts you need.
+# Names: App (app target), AppTests (unit tests), AppUITests (UI tests), App/Resources/App.storekit.
+# The why behind each piece: references/storekit-test-wiring.md
+
+options:
+  # copy scripts/patch_xcodegen_scheme.py from the skill to Tools/ in your repo
+  # ONE strategy per scheme (see the wiring reference):
+  #   App          unit tests own the session  -> --remove-from-test-action
+  #   App-UITests  UI tests need the store     -> --add-to-test-action
+  # XcodeGen runs postGenCommand with bash, so the two patches chain with &&.
+  postGenCommand: >-
+    python3 Tools/patch_xcodegen_scheme.py App.xcodeproj/xcshareddata/xcschemes/App.xcscheme
+    --storekit App/Resources/App.storekit --remove-from-test-action &&
+    python3 Tools/patch_xcodegen_scheme.py App.xcodeproj/xcshareddata/xcschemes/App-UITests.xcscheme
+    --storekit App/Resources/App.storekit --add-to-test-action
+  # XcodeGen writes "../../<path>" into schemes, which is right when you open App.xcodeproj directly.
+  # If you open the project through a .xcworkspace, set this to "../" instead.
+  # schemePathPrefix: "../"
+
+targets:
+  App:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: App
+        excludes:
+          # The configuration must never be copied into the app bundle (storekit_gate.py --app checks).
+          - "Resources/App.storekit"
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements            # your normal device/App Store entitlements
+        # The options below are only for when the StoreKit tests show the refusal (makeSession fails, or
+        # storekitd_diagnose.sh reports "is not installed for development"). Xcode usually adds get-task-allow to
+        # development-signed simulator builds by itself; then add nothing.
+        #
+        # --- Option A: team signing, and the diagnose script still reports the refusal ---
+        # Simulator builds get Simulator.entitlements INSTEAD of the normal file, so copy every other entitlement
+        # your app needs (iCloud, App Groups, Game Center...) into Simulator.entitlements, or they silently
+        # disappear from simulator builds.
+        # "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": App/Simulator.entitlements
+      configs:
+        Debug: {}
+        # --- Option B: no team and no entitlements file at all ---
+        # Debug:
+        #   CODE_SIGN_ENTITLEMENTS: App/Simulator.entitlements
+        # (Release has no CODE_SIGN_ENTITLEMENTS, so nothing leaks into a shipped build.)
+        #
+        # --- Option C: you ad-hoc sign simulator builds yourself (custom codesign script) ---
+        # Do NOT put get-task-allow in that signature: the simulator then refuses to launch the app
+        # ("Launchd job spawn failed"). Link it into the binary the way Xcode does instead:
+        # Debug:
+        #   "LD_ENTITLEMENTS_SECTION[sdk=iphonesimulator*]": $(SRCROOT)/App/Simulator.entitlements
+        #   "LD_ENTITLEMENTS_SECTION_DER[sdk=iphonesimulator*]": $(SRCROOT)/App/Simulator.entitlements.der
+        # Generate the .der with: scripts/make_entitlements_der.sh App/Simulator.entitlements
+
+  AppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+      # SKTestSession(contentsOf:) loads the SAME file from the test bundle. Bundling the canonical file
+      # (instead of keeping a copy) means it can never drift from what the scheme uses.
+      - path: App/Resources/App.storekit
+        buildPhase: resources
+    dependencies:
+      - target: App
+    settings:
+      base:
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/App
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  AppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppUITests]
+    dependencies:
+      - target: App
+
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+    run:
+      config: Debug
+      # Attaches the local store when you press Run in Xcode. `xcrun simctl launch` never attaches it.
+      storeKitConfiguration: App/Resources/App.storekit
+    test:
+      config: Debug
+      # Unit tests only: they create their own SKTestSession, so this Test action carries no StoreKit file.
+      targets: [AppTests]
+    archive:
+      config: Release
+
+  App-UITests:
+    build:
+      targets:
+        App: all
+    run:
+      config: Debug
+      storeKitConfiguration: App/Resources/App.storekit
+    test:
+      config: Debug
+      # The postGenCommand adds the .storekit file to this Test action. From the unit-test target only the
+      # store reset runs here (StoreKitTestStoreReset.swift), listed first so it runs before the UI tests.
+      targets:
+        - name: AppTests
+          selectedTests: [StoreKitTestStoreReset]
+        - AppUITests
+
+# Check after generating:
+#   python3 Tools/patch_xcodegen_scheme.py App.xcodeproj/xcshareddata/xcschemes/App.xcscheme --check
+#   python3 Tools/patch_xcodegen_scheme.py App.xcodeproj/xcshareddata/xcschemes/App-UITests.xcscheme --check
+#   xcodebuild -showBuildSettings -scheme App -configuration Release -sdk iphoneos | grep CODE_SIGN_ENTITLEMENTS
+#     -> must show App/App.entitlements, never Simulator.entitlements

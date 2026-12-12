@@ -1,0 +1,31 @@
+# Example Studio (Example Person)
+
+> Example Studio is the workshop of Example Person (E. Person) at example.com: small iOS apps, a web tool for planning, and a book about building things.
+
+Names that refer to the same person: Example Person · E. Person · Example Studio · example.com.
+
+## Apps
+
+- [Example Timer](https://apps.apple.com/app/REPLACE_WITH_APP_ID): A kitchen timer that runs several timers at once and reads them out loud. Also: [about the app](https://example.com/timer/), [read the build log](https://example.com/blog/building-the-timer/).
+- [Example Planner](https://example.com/planner/): A free planning board that runs in the browser and keeps everything on your device.
+- Example Notes (coming soon): Field notes with photos, sorted by place. In testing.
+
+## Books
+
+- [Building Small Things](https://books.example.com/building-small-things): A short book about finishing side projects.
+
+## Writing
+
+- [Building the timer in a weekend](https://example.com/blog/building-the-timer/) (2026-03-02): What went fast, what did not, and why the App Store review took longer than the code.
+- [Why the planner stores nothing on a server](https://example.com/blog/local-first-planner/) (2026-05-18): Local-first by default, and what that costs.
+
+## Profiles
+
+- [GitHub](https://github.com/REPLACE_WITH_YOUR_HANDLE)
+- [YouTube](https://www.youtube.com/@REPLACE_WITH_YOUR_HANDLE)
+- [App Store](https://apps.apple.com/developer/REPLACE_WITH_DEVELOPER_PAGE)
+
+## Pages
+
+- [About](https://example.com/about/): Who runs Example Studio, what it makes and how to get in touch.
+- [Privacy policy](https://example.com/privacy/): What the apps and this site collect (nothing) and why.

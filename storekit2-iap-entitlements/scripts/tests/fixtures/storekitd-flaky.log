@@ -1,0 +1,3 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-02 11:02:13.004 E  storekitd[5131:2b001] [Default] Device verification failed for transaction 12
+2026-03-02 11:02:13.300 E  storekitd[5131:2b001] [Default] Did fail to synchronize due to missing response data

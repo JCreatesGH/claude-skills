@@ -1,0 +1,97 @@
+{
+ "batch": "batch_01",
+ "pass": "verify",
+ "sources_checked": 7,
+ "results": [
+  {
+   "claim_id": "U0001.S0001",
+   "verdict": "supported",
+   "evidence": "less likely to be true when the studies conducted in a field are smaller",
+   "evidence_location": "abstract",
+   "basis": "abstract",
+   "problem": "",
+   "suggested_fix": ""
+  },
+  {
+   "claim_id": "U0008.S0001",
+   "verdict": "partially_supported",
+   "evidence": "Most Research Findings Are False for Most Research Designs and for Most Fields",
+   "evidence_location": "full text, section heading",
+   "basis": "full_text",
+   "problem": "The essay argues findings are more likely false than true for most designs and most fields, from a model and simulations. 'Every scientific field' and the flat 'are false' overstate scope and certainty.",
+   "suggested_fix": "Modelling suggests that most published findings may be false for most research designs and most fields [1]."
+  },
+  {
+   "claim_id": "U0011.S0001",
+   "verdict": "supported",
+   "evidence": "less likely to be true when the studies conducted in a field are smaller",
+   "evidence_location": "abstract",
+   "basis": "abstract",
+   "problem": "",
+   "suggested_fix": ""
+  },
+  {
+   "claim_id": "U0002.S0002",
+   "verdict": "supported",
+   "evidence": "All 12 children had intestinal abnormalities",
+   "evidence_location": "abstract, Findings",
+   "basis": "abstract",
+   "problem": "Source is retracted: replace it. The description matches the abstract, but a retracted paper should not be cited as evidence.",
+   "suggested_fix": "remove the citation, or cite the retraction notice if the history is the point"
+  },
+  {
+   "claim_id": "U0003.S0003",
+   "verdict": "supported",
+   "evidence": "BNT162b2 was 95% effective in preventing Covid-19",
+   "evidence_location": "abstract, Results",
+   "basis": "abstract",
+   "problem": "",
+   "suggested_fix": ""
+  },
+  {
+   "claim_id": "U0004.S0003",
+   "verdict": "contradicted",
+   "evidence": "9 occurred in placebo recipients and 1 in a BNT162b2 recipient",
+   "evidence_location": "abstract, Results",
+   "basis": "abstract",
+   "problem": "The trial reports a severe case in the vaccine group, so 'eliminated' is wrong, and severe disease is not reported by age group in the abstract.",
+   "suggested_fix": "and 9 of the 10 severe cases after the first dose occurred in the placebo group [3]."
+  },
+  {
+   "claim_id": "U0005.S0004",
+   "verdict": "supported",
+   "evidence": "dispensing with recurrence and convolutions entirely",
+   "evidence_location": "abstract",
+   "basis": "abstract",
+   "problem": "",
+   "suggested_fix": ""
+  },
+  {
+   "claim_id": "U0009.S0007",
+   "verdict": "cannot_verify",
+   "evidence": "",
+   "evidence_location": "",
+   "basis": "record_metadata",
+   "problem": "The record has no abstract and no open-access full text; the 6 of 53 figure would be in the article body.",
+   "suggested_fix": "Check the article text for the number of landmark studies and how many were confirmed."
+  },
+  {
+   "claim_id": "U0010.S0008",
+   "verdict": "supported",
+   "evidence": "Replication effects were half the magnitude of original effects",
+   "evidence_location": "abstract",
+   "basis": "abstract",
+   "problem": "",
+   "suggested_fix": ""
+  },
+  {
+   "claim_id": "U0006.S0010",
+   "verdict": "supported",
+   "evidence": "The candidate selected for efficacy evaluation in Phase 2/3 is BNT162b2",
+   "evidence_location": "registry record, brief summary",
+   "basis": "registry",
+   "problem": "",
+   "suggested_fix": ""
+  }
+ ]
+}

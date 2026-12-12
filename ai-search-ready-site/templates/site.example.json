@@ -1,0 +1,117 @@
+{
+  "site": {
+    "url": "https://example.com",
+    "name": "Example Studio",
+    "alternateName": ["example.com"],
+    "tagline": "Small tools, long notes",
+    "headline": "Small, useful apps, built in the open.",
+    "intro": [
+      "Apps, a web tool and a book: different shapes, same reason. Someone's day gets a little easier."
+    ],
+    "title": "Example Studio: apps and writing by Example Person",
+    "description": "Example Person builds small iOS apps, a web tool and a book as Example Studio at example.com.",
+    "language": "en",
+    "ogImage": { "url": "/og-image.png", "width": 1200, "height": 630, "alt": "Example Studio, the workshop of Example Person" },
+    "homeFiles": ["index.html", "data/site-data.json"]
+  },
+  "owner": {
+    "type": "Person",
+    "name": "Example Person",
+    "alternateName": ["E. Person", "Example Studio"],
+    "identity": "Example Studio is the workshop of Example Person (E. Person) at example.com: small iOS apps, a web tool for planning, and a book about building things.",
+    "image": "/img/example-person.jpg",
+    "knowsAbout": ["iOS app development", "SwiftUI", "web performance"],
+    "sameAs": [
+      { "label": "GitHub", "url": "https://github.com/REPLACE_WITH_YOUR_HANDLE" },
+      { "label": "YouTube", "url": "https://www.youtube.com/@REPLACE_WITH_YOUR_HANDLE" },
+      { "label": "App Store", "url": "https://apps.apple.com/developer/REPLACE_WITH_DEVELOPER_PAGE" }
+    ]
+  },
+  "groups": [
+    { "id": "apps", "name": "Apps", "intro": "Free iOS apps and one web app. No accounts, no ads." },
+    { "id": "books", "name": "Books" }
+  ],
+  "works": [
+    {
+      "group": "apps",
+      "type": "MobileApplication",
+      "name": "Example Timer",
+      "description": "A kitchen timer that runs several timers at once and reads them out loud.",
+      "url": "https://apps.apple.com/app/REPLACE_WITH_APP_ID",
+      "cta": "get it on the App Store",
+      "operatingSystem": "iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "price": 0,
+      "image": "/img/apps/example-timer.jpg",
+      "page": "/timer",
+      "file": "timer/index.html",
+      "links": [
+        { "href": "/timer/", "label": "about the app" },
+        { "href": "/blog/building-the-timer/", "label": "read the build log" }
+      ]
+    },
+    {
+      "group": "apps",
+      "type": "WebApplication",
+      "name": "Example Planner",
+      "description": "A free planning board that runs in the browser and keeps everything on your device.",
+      "url": "/planner/",
+      "cta": "open the app",
+      "operatingSystem": "Any (web browser)",
+      "applicationCategory": "ProductivityApplication",
+      "price": 0,
+      "page": "/planner/",
+      "file": "planner/index.html"
+    },
+    {
+      "group": "apps",
+      "type": "MobileApplication",
+      "name": "Example Notes",
+      "status": "upcoming",
+      "description": "Field notes with photos, sorted by place. In testing."
+    },
+    {
+      "group": "books",
+      "type": "Book",
+      "name": "Building Small Things",
+      "description": "A short book about finishing side projects.",
+      "url": "https://books.example.com/building-small-things",
+      "cta": "read a sample"
+    }
+  ],
+  "posts": [
+    {
+      "title": "Building the timer in a weekend",
+      "url": "/blog/building-the-timer/",
+      "file": "blog/building-the-timer/index.html",
+      "description": "What went fast, what did not, and why the App Store review took longer than the code.",
+      "datePublished": "2026-03-02",
+      "image": "/img/blog/timer-cover.jpg"
+    },
+    {
+      "title": "Why the planner stores nothing on a server",
+      "url": "/blog/local-first-planner/",
+      "file": "blog/local-first-planner/index.html",
+      "description": "Local-first by default, and what that costs.",
+      "datePublished": "2026-05-18"
+    }
+  ],
+  "blog": {
+    "index": "/blog/",
+    "file": "blog/index.html",
+    "title": "Writing: Example Studio",
+    "description": "Build notes by Example Person."
+  },
+  "pages": [
+    { "path": "/about/", "file": "about/index.html", "title": "About", "description": "Who runs Example Studio, what it makes and how to get in touch.", "nav": true },
+    { "path": "/privacy/", "file": "privacy/index.html", "title": "Privacy policy", "description": "What the apps and this site collect (nothing) and why." },
+    { "path": "/drafts/", "file": "drafts/index.html", "title": "Drafts", "noindex": true, "llms": false, "footer": false }
+  ],
+  "robots": {
+    "aiTraining": "allow",
+    "disallow": ["/drafts/"]
+  },
+  "llms": {
+    "includeEmail": false
+  }
+}

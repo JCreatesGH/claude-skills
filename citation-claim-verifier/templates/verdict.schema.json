@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Citation claim verdicts for one batch and one pass",
+  "type": "object",
+  "properties": {
+    "batch": { "type": "string", "description": "batch name, e.g. batch_01" },
+    "pass": { "type": "string", "enum": ["verify", "challenge"] },
+    "sources_checked": { "type": "integer" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": { "type": "string", "description": "claim id exactly as in the batch file, e.g. U0003.S0003" },
+          "verdict": { "type": "string", "enum": ["supported", "partially_supported", "not_supported", "contradicted", "cannot_verify"] },
+          "evidence": { "type": "string", "description": "verbatim quotation from the source, 50 words or fewer, or empty" },
+          "evidence_location": { "type": "string", "description": "abstract, title, full-text section, table, or registry field" },
+          "basis": { "type": "string", "enum": ["abstract", "full_text", "registry", "record_metadata"] },
+          "problem": { "type": "string", "description": "for anything other than supported: what the sentence says that the source does not" },
+          "suggested_fix": { "type": "string", "description": "for anything other than supported: a corrected sentence, or 'cite a different source: needs ...', or 'remove the citation'" }
+        },
+        "required": ["claim_id", "verdict", "evidence", "evidence_location", "basis"]
+      }
+    }
+  },
+  "required": ["batch", "pass", "results"]
+}

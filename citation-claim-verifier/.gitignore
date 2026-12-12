@@ -1,0 +1,6 @@
+# Run output can hold manuscript sentences (citations.json, sources.json, batches) and search queries
+# (search_log.jsonl) that may reveal unpublished work. Keep it out of commits.
+/work*/
+search_log.jsonl
+__pycache__/
+*.pyc

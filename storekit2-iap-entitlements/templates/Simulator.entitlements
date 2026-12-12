@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Simulator builds only, and only when the StoreKit tests show the refusal (makeSession fails, or
+  scripts/storekitd_diagnose.sh reports "is not installed for development"). storekitd accepts StoreKitTest
+  calls (SKTestSession, and the scheme's StoreKit configuration) only from an app "installed for development",
+  which is this entitlement. Without it every session call fails quietly with SKInternalErrorDomain Code=3 and
+  StoreKit talks to the real App Store. Xcode usually adds it by itself to development-signed simulator builds.
+
+  If the app has other entitlements (Game Center, iCloud, App Groups...), copy them in here too: with
+  CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*] this file replaces your normal entitlements file for
+  simulator builds. Never ship this file in a device or App Store build.
+  Wiring options and the decision rule: references/storekit-test-wiring.md
+-->
+<plist version="1.0">
+<dict>
+	<key>get-task-allow</key>
+	<true/>
+</dict>
+</plist>

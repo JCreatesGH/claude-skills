@@ -1,0 +1,5 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-02 10:14:07.501 Df storekitd[4120:1a2b3] [StoreKitTesting] Received request to attach test session
+2026-03-02 10:14:07.512 E  storekitd[4120:1a2b3] [StoreKitTesting] com.example.app is not installed for development
+2026-03-02 10:14:07.513 E  storekitd[4120:1a2b3] [StoreKitTesting] Error Domain=SKInternalErrorDomain Code=3 "(null)"
+2026-03-02 10:14:08.020 Df storekitd[4120:1a2b4] [Default] Fetching products from App Store

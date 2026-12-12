@@ -1,0 +1,35 @@
+{
+  "app": {
+    "isUpdate": true,
+    "hasSubscriptions": true,
+    "customEula": false,
+    "kidsCategory": false
+  },
+  "locales": {
+    "en-US": {
+      "name": "Tidewise: Tide Log",
+      "subtitle": "Plan low-tide walks offline",
+      "keywords": "beach,coast,shore,rockpool,harbor,fishing,surf,moon,calendar,sailing,kayak,boating,marine,ocean",
+      "promotionalText": "Pick a beach and see the next safe window for a rockpool walk, worked out on your phone with no internet needed.",
+      "description": "Tidewise shows when the water is low enough to walk the rocks, and how long you have before it turns.\n\nNEXT SAFE WINDOW\nPick a beach and the first screen shows the next low tide, the time it turns, and how many minutes you have left. The numbers are worked out on the device from published harmonic constants, so they work with no internet connection.\n\nONE MAP FOR EVERY BEACH\nSave the beaches you walk. Each pin shows today's lows at a glance.\n\nMOON AND TIDE TOGETHER\nThe calendar puts the moon phase beside each day, so spring tides are easy to spot.\n\nWHAT YOU WILL NOT FIND\nNo account, no ads, no tracking. Your beaches stay on your phone.\n\nTIDEWISE PLUS (OPTIONAL SUBSCRIPTION)\nTidewise Plus adds 12-month tide calendars and printable charts. Tidewise Plus Monthly: $1.99 per month. Tidewise Plus Yearly: $14.99 per year, with a 1-week free trial for new subscribers. Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically unless it is canceled at least 24 hours before the end of the current period. Manage or cancel it in Settings > Apple Account > Subscriptions.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/privacy",
+      "whatsNew": "Tide calendars now open on the beach you used last.",
+      "reviewNotes": "WHAT THE APP IS\nTidewise is a tide planner for rockpool walks. It works out the next safe low-tide window for a saved beach on the device. There is no login and no account.\n\nHOW TO REVIEW (fresh install)\n1. Launch. Onboarding is one screen: tap Continue.\n2. The Beaches tab is empty on a fresh install and shows a Load sample beaches button. Tap it. Three sample beaches appear, clearly labeled Sample.\n3. Tap any beach: the first card is the next safe window.\n4. Purchases: Settings > Tidewise Plus. Monthly and Yearly are listed with price and length. Restore Purchases is beside Buy. Terms of Use and Privacy Policy links sit under the product list and still show if the products fail to load.\n\nDATA\nNo data leaves the device. No analytics, no ads, no third-party SDKs.\n\nIf anything is unclear, the App Review contact fields have a phone number and email that are checked daily.",
+      "captions": [
+        "Next safe window at a glance",
+        "Every beach on one map",
+        "Moon phase beside each tide"
+      ],
+      "customPages": [
+        {
+          "name": "Rockpool walks",
+          "promotionalText": "See how long the rocks stay dry before the tide turns.",
+          "keywords": ["rockpool", "beach", "shore"]
+        }
+      ],
+      "iaps": [
+        {"name": "Tidewise Plus Monthly", "description": "Year-ahead tide calendars and charts"},
+        {"name": "Tidewise Plus Yearly", "description": "Year-ahead tide calendars and charts"}
+      ]
+    }
+  }
+}
