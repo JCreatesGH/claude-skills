@@ -1,0 +1,7 @@
+[
+  {"id": "com.example.app.pro", "kind": "nonConsumable", "familyShareable": true},
+  {"id": "com.example.app.plus.monthly", "kind": "autoRenewable", "period": "P1M", "familyShareable": false},
+  {"id": "com.example.app.plus.yearly", "kind": "autoRenewable", "period": "P1Y", "familyShareable": false},
+  {"id": "com.example.app.tip.small", "kind": "consumable", "familyShareable": false},
+  {"id": "com.example.app.tip.large", "kind": "consumable", "familyShareable": false}
+]

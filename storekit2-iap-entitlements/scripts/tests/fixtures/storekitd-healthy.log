@@ -1,0 +1,4 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-02 10:20:01.100 Df storekitd[4120:1a2c0] [StoreKitTesting] Attached test session for com.example.app
+2026-03-02 10:20:02.340 Df storekitd[4120:1a2c0] [Default] Forcing transaction sync
+2026-03-02 10:20:02.900 Df storekitd[4120:1a2c1] [StoreKitTesting] Finished transaction 7

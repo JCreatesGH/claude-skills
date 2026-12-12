@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://example.com/</loc><lastmod>2026-05-20</lastmod>
+    <image:image><image:loc>https://example.com/img/example-person.jpg</image:loc></image:image>
+    <image:image><image:loc>https://example.com/img/apps/example-timer.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://example.com/timer/</loc><lastmod>2026-02-01</lastmod></url>
+  <url><loc>https://example.com/planner/</loc><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://example.com/blog/building-the-timer/</loc><lastmod>2026-03-02</lastmod></url>
+  <url><loc>https://example.com/blog/local-first-planner/</loc><lastmod>2026-05-18</lastmod></url>
+  <url><loc>https://example.com/blog/</loc><lastmod>2026-05-18</lastmod></url>
+  <url><loc>https://example.com/about/</loc><lastmod>2026-01-15</lastmod></url>
+  <url><loc>https://example.com/privacy/</loc><lastmod>2025-11-03</lastmod></url>
+</urlset>

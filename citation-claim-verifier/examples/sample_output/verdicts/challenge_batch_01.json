@@ -1,0 +1,34 @@
+{
+ "batch": "batch_01",
+ "pass": "challenge",
+ "sources_checked": 3,
+ "results": [
+  {
+   "claim_id": "U0008.S0001",
+   "verdict": "partially_supported",
+   "evidence": "Most Research Findings Are False for Most Research Designs and for Most Fields",
+   "evidence_location": "full text, section heading",
+   "basis": "full_text",
+   "problem": "Scope and certainty overstated: the source says most designs and most fields, as a modelling argument, not every field as a fact.",
+   "suggested_fix": "Modelling suggests that most published findings may be false for most research designs and most fields [1]."
+  },
+  {
+   "claim_id": "U0004.S0003",
+   "verdict": "partially_supported",
+   "evidence": "9 occurred in placebo recipients and 1 in a BNT162b2 recipient",
+   "evidence_location": "abstract, Results",
+   "basis": "abstract",
+   "problem": "The gist (strong protection against severe disease) is right, but 'eliminated' and 'every age group' overstate it: one severe case occurred in the vaccine group and severe cases are not broken down by age in the abstract. Scope-word overstatement, so partially supported rather than contradicted.",
+   "suggested_fix": "and 9 of the 10 severe cases after the first dose occurred in the placebo group [3]."
+  },
+  {
+   "claim_id": "U0009.S0007",
+   "verdict": "cannot_verify",
+   "evidence": "",
+   "evidence_location": "",
+   "basis": "record_metadata",
+   "problem": "No abstract in PubMed and no open-access full text in Europe PMC; the 6 of 53 figure needs the article itself.",
+   "suggested_fix": "Retrieve the article and check the reported count of landmark studies and confirmations."
+  }
+ ]
+}

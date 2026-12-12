@@ -1,0 +1,17 @@
+{
+  "name": "claude-api-spend-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fail-closed spending cap for apps that call the Claude API. Zero dependencies; runs on Node's built-in TypeScript type stripping.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "example": "node --disable-warning=ExperimentalWarning examples/quickstart.ts",
+    "check-sdk-imports": "node scripts/check-sdk-imports.ts --root . --allow templates/anthropic-provider.ts",
+    "reconcile": "node --disable-warning=ExperimentalWarning scripts/reconcile-costs.ts"
+  }
+}

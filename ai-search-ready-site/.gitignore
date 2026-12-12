@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# audit output if you run the scripts from here
+audit-*/
+crawl-audit/

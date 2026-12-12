@@ -1,0 +1,38 @@
+{
+  "app": {
+    "isUpdate": true,
+    "hasSubscriptions": true,
+    "kidsCategory": true
+  },
+  "locales": {
+    "en-US": {
+      "name": "Free Tide Tracker \u2014 Best Tides",
+      "subtitle": "No subscription, nothing locked",
+      "keywords": "tide, tides,beach,beach,m\u00e9t\u00e9o,mar\u00e9e,c\u00f4te,plage,p\u00eache,bateau,oc\u00e9an,r\u00e9cif,lune,calendrier,vagues,surf",
+      "promotionalText": "Every feature unlocked forever. Now 50% off for launch week only, so grab it today.",
+      "description": "The best tide app. Also on Android.\n\nTIDE PLUS\nTide Plus is $1.99 per month and renews automatically. Manage it in Settings.\n\nPrivacy Policy: https://example.com/privacy",
+      "whatsNew": "",
+      "reviewNotes": "TODO: write the review notes. Tap Load sample data in Settings.",
+      "captions": [
+        "Free forever. Nothing locked.",
+        "Know the tide before you go"
+      ],
+      "customPages": [
+        {
+          "name": "Fishing",
+          "promotionalText": "Fishing tides for every harbor, no cost to you.",
+          "keywords": [
+            "fishing",
+            "beach"
+          ]
+        }
+      ],
+      "iaps": [
+        {
+          "name": "Tide Plus Monthly Subscription Pass",
+          "description": "Unlocks every chart and calendar, at a discount"
+        }
+      ]
+    }
+  }
+}

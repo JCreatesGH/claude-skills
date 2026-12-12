@@ -11,6 +11,11 @@ These are real, battle-tested skills extracted from shipping projects. Where a s
 | [`servicenow-updateset-qa-atf`](servicenow-updateset-qa-atf/) | Reviews a ServiceNow update set against its Jira story (change manifest, code/ACL review, AC traceability, risk score) and then authors deployable ATF tests as ServiceNow SDK (Fluent) code. | Pre-promotion QA of ServiceNow changes and auto-generating automated tests for them. |
 | [`unity-headless-validation`](unity-headless-validation/) | Compile-checks Unity C# in seconds **without launching Unity** (bundled Roslyn), and runs `-batchmode` tests + scene bakes on a lock-free clone **while the editor stays open**. | Fast edit→verify loops and CI gates on a Unity project, especially with the editor already open. |
 | [`unity-visual-self-qa`](unity-visual-self-qa/) | Renders every Unity scene and popup to exact-size PNGs headlessly (HUD included), then reviews them by reading + cropping + colour-probing. | Letting an agent (or CI) *see* a Unity game's UI/art without a human screenshotting. |
+| [`app-store-review-preflight`](app-store-review-preflight/) | Read-only App Review audit before you submit an iOS app: what's actually stored in App Store Connect (GET-only API), the built binary's usage strings and privacy manifest, OCR of screenshot captions, and listing copy. Ends in a PASS/FAIL table. | Catching 2.1, 2.3.7, 3.1.2 and 4.3(a) rejections before Apple does. |
+| [`storekit2-iap-entitlements`](storekit2-iap-entitlements/) | A tested StoreKit 2 purchase layer for SwiftUI with no server: entitlement service, 3.1.2-ready paywall, tip jar, offer codes, `.storekit` file, `SKTestSession` tests and release-gate scripts. | Adding in-app purchases or a subscription to an iOS app and getting it through review. |
+| [`citation-claim-verifier`](citation-claim-verifier/) | Resolves every reference against PubMed, Crossref, Europe PMC and ClinicalTrials.gov, flags retractions and mismatches, then has agents grade whether each source actually supports the sentence citing it, with a verbatim quote as evidence. | Checking a manuscript, grant, report or AI-written document for fabricated, retracted or overstated citations. |
+| [`claude-api-spend-guard`](claude-api-spend-guard/) | A zero-dependency TypeScript gateway that puts a hard monthly cap on an app's Claude API spend: reserve worst-case cost, settle real usage, fail closed when uncertain, and reconcile with Anthropic's cost report. | Shipping an app that calls the Claude API without a surprise bill. |
+| [`ai-search-ready-site`](ai-search-ready-site/) | Audits a site the way search and AI crawlers see it (no JavaScript), then generates JSON-LD, prerendered HTML, sitemap, robots.txt with named AI crawler groups, and `llms.txt` from one data file. | Making a portfolio or indie app site show up correctly in Google, ChatGPT, Perplexity and Claude. |
 
 ---
 
@@ -128,15 +133,93 @@ capture a freshly-baked scene on the clone.
 
 > Both Unity skills use **only what Unity already ships** (its bundled .NET/Roslyn, `-batchmode`) plus `git`/`bash` and (for the probe) Pillow. No paid APIs, no secrets, nothing account-specific.
 
+### 🍎 app-store-review-preflight
+
+A read-only audit to run before every App Store submission. It checks what is actually uploaded and built, not what your project says, and ends in a PASS/FAIL table. Every check comes from a real rejection or near miss while shipping a portfolio of indie iOS apps: a "Free forever" screenshot caption (2.3.7), a camera usage string the simulator hid (2.1(a)), paywall legal links outside the purchase flow (3.1.2), a Terms of Use link that never reached App Store Connect, a purchase sold in one country only (2.1(b)), and template look-alikes (4.3(a)).
+
+**Use it when** you're about to submit or resubmit an iOS app, ask whether a build is safe to send to App Review, or want a listing, screenshots or review notes audited.
+
+**What's inside**
+
+- `SKILL.md`: the preflight order, the gotchas, and how to read the table.
+- `scripts/asc_preflight.py`: stdlib Python, **GET-only** App Store Connect API audit (build, version fields, age rating, review contact, screenshots, custom product pages, price schedule, availability, IAP and subscription state and territory parity, open submissions, listing URLs). Signs the ES256 token with `cryptography` or falls back to `openssl`.
+- `scripts/lint_listing.py`: the same copy rules offline (byte-accurate keyword limits, price words, subscription terms, overlap with your other apps).
+- `scripts/inspect_app.sh`: inspects a built `.app`, `.xcarchive` or `.ipa` for usage descriptions vs. imported APIs, required-reason API symbols vs. privacy manifests, debug flags left in Release, entitlements and signing.
+- `scripts/ocr_price_words.swift`: Apple Vision OCR over screenshots to flag price words and visible prices in captions.
+- `references/`: a rejection catalog, usage-key and required-reason map, a claims-audit method, 4.3(a) differentiation guidance (make apps genuinely distinct, never disguise them), and the resubmission flow.
+
+### 💰 storekit2-iap-entitlements
+
+A tested StoreKit 2 purchase layer for SwiftUI iOS apps with no server: non-consumable unlocks, auto-renewable subscriptions, tip-jar consumables and offer codes. One `@MainActor` entitlement service handles verified transactions, a `Transaction.updates` listener started at launch, refunds and revocations, Family Sharing, restore and offline use that never locks out a paying customer.
+
+**Use it when** you're asked to "add in-app purchases", "add a subscription" or "a paywall", "unlock Pro", "add a tip jar", "restore purchases", fix StoreKit tests that hit the real App Store, or get IAPs through App Review (3.1.1, 3.1.2, 2.1(b)).
+
+**What's inside**
+
+- `SKILL.md`: build order, the entitlement rules, and the failures that reached real customers.
+- `templates/App/`: `EntitlementService`, `EntitlementCore`, `StoreCatalog`, a 3.1.2-ready `PaywallView`, `TipJarView` and `OfferCodeRedeemButton`.
+- `templates/Tests/`: 22 pure entitlement-rule tests (macOS, no simulator) and 18 `SKTestSession` tests that fail if the session is silently connected to the real App Store.
+- `templates/Example.storekit` and `xcodegen-snippets.yml`: a local StoreKit configuration and the scheme wiring.
+- `scripts/storekit_gate.py`: release gate (catalog vs. `.storekit`, placeholder markers, hard-coded prices, restore path, legal links, debug flags, `get-task-allow` in the exported bundle), plus `.storekit` and store-copy validators and a `storekitd` log diagnoser.
+- `references/`: entitlement model, testing matrix, App Store Connect checklist, review guidelines for IAP, and gotchas.
+
+### 📚 citation-claim-verifier
+
+Checks the citations in a manuscript, report, grant, slide text or AI-written document. First, mechanically: every PMID, DOI, PMCID and NCT number is resolved, typed metadata is compared with the record, references with no identifier are searched for strictly (so a made-up reference is reported as not found rather than matched to something close), and retractions, corrections and expressions of concern are collected. Then, agents grade each citing clause (`supported`, `partially_supported`, `not_supported`, `contradicted`, `cannot_verify`) from the source's abstract or open-access full text, with a verbatim quote, and an independent second agent re-checks every claim that wasn't fully supported.
+
+**Use it when** you ask to check references, verify citations, find retracted or fabricated sources, or confirm that a source says what a sentence claims.
+
+**What's inside**
+
+- `SKILL.md`: the two-phase workflow, evidence rules, and when to stop and report "incomplete" instead of "missing".
+- `scripts/extract_citations.py`, `check_citations.py`: parse numbered or author-year citations and run the mechanical checks against PubMed, Crossref, Europe PMC, DataCite and ClinicalTrials.gov (rate-limited, polite, stdlib only).
+- `scripts/make_batches.py`, `compile_report.py`: build per-batch agent prompts, then merge verdicts into a report with suggested rewording; re-checks only new or reworded sentences.
+- `scripts/litsearch.py`, `cite_format.py`: logged literature searches and AMA/Vancouver entries built from the database record.
+- `templates/`: verify and challenge prompts, a verdict JSON schema, and a Workflow script for parallel runs.
+- `examples/`: a sample manuscript with its mechanical and verification reports.
+
+### 🛡️ claude-api-spend-guard
+
+Puts a hard monthly spending cap in front of an app's Claude API calls. A zero-dependency TypeScript gateway counts tokens, reserves each request's worst-case cost before dispatch, books the real usage after, and refuses work whenever the cost or the outcome is uncertain. Money is integer micro-USD in BigInt math, always rounded up; prices carry a `verifiedAt` date and an unknown model is refused rather than guessed.
+
+**Use it when** you ask to cap or budget your app's Claude API spend, add a kill switch, or reconcile your own ledger with Anthropic's cost report.
+
+**What's inside**
+
+- `SKILL.md`: the reserve-then-settle model, outcome classification, and the operating runbook.
+- `src/`: the gateway, guard, price registry, money math, an in-memory ledger and a SQLite ledger (`node:sqlite`, `BEGIN IMMEDIATE`) tested with four threads on one file.
+- `templates/`: the Anthropic SDK provider and a Postgres ledger (advisory lock + `SELECT ... FOR UPDATE`).
+- `scripts/reconcile-costs.ts`: compares Anthropic's Admin API cost report with the ledger's bounds; `scripts/check-sdk-imports.ts` ensures only one file imports the SDK.
+- `references/`: design, outcome settlement, month-end rules, pricing and the runbook.
+- 129 Node tests, including seeded random-interleaving property tests. Runs on Node 22.18+ with no `npm install`.
+
+### 🔎 ai-search-ready-site
+
+See your site the way search and AI crawlers do (raw HTML, no JavaScript), then generate the crawler layer that lets them find you and tell you apart from everyone else with your name. Built for personal, portfolio and indie app sites, especially single-page apps that render everything in JavaScript.
+
+**Use it when** you ask why your site doesn't show up in ChatGPT, Perplexity or Google, want a portfolio or app-marketing site audited, or are about to launch one.
+
+**What's inside**
+
+- `SKILL.md`: audit, generate, inject, verify, with before/after diffs.
+- `scripts/crawl_audit.py`: no-JS audit of every page (crawlable words, JSON-LD, canonicals, sitemap and robots.txt problems, HTML weight, orphan pages, soft 404s, whether your name appears) plus an AI crawler matrix that evaluates robots.txt per RFC 9309 for 20 crawlers.
+- `scripts/build_seo.mjs`: turns one `site.json` into a JSON-LD identity graph, prerendered HTML, `sitemap.xml` with real lastmod dates, `robots.txt` with named AI crawler groups, and `llms.txt`.
+- `scripts/inject_seo.py`: idempotent injection between marker comments, including single-file bundles.
+- `scripts/check_images.py`: build guard for inline base64, case-mismatched paths, empty files and GPS location in image metadata.
+- `references/`: AI crawler list, `llms.txt`, `site.json` schema, Netlify patterns, a severity checklist and gotchas.
+
 ---
 
 ## A note on safety
 
-These skills generate and run code, talk to paid APIs (Stripe), and touch external systems (ServiceNow, Chrome Web Store). Treat the templates as starting points:
+These skills generate and run code, talk to paid APIs (Stripe, Anthropic, App Store Connect), and touch external systems (ServiceNow, Chrome Web Store, public scholarly databases). Treat the templates as starting points:
 
 - Replace every `REPLACE_WITH_…` / placeholder value with your own.
-- Keep signing keys and API secrets out of version control (each skill says exactly where they belong).
+- Keep signing keys and API secrets out of version control (each skill says exactly where they belong). App Store Connect `.p8` keys stay in `~/.appstoreconnect/private_keys/`; the Anthropic Admin key is read from an environment variable.
 - The ServiceNow skill does **static** analysis and is designed to deploy/run ATF against **non-production** instances only.
+- `app-store-review-preflight` only ever sends **GET** requests to App Store Connect; it never changes your listing.
+- `claude-api-spend-guard` ships example prices with a `verifiedAt` date. Check them against Anthropic's current pricing before you rely on the cap.
+- `citation-claim-verifier` helps a human reviewer; it does not replace reading the source. Its run output can contain unpublished text, so it is gitignored.
 
 ## License
 

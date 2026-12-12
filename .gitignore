@@ -5,6 +5,17 @@ license-signing-key.json
 .dev.vars
 .env
 .env.*
+*.p8
+*.key
+
+# Run output that can hold private text (manuscript sentences, search queries, audits)
+**/search_log.jsonl
+**/work/
+**/audit-*/
+
+# Python
+__pycache__/
+*.pyc
 
 # Node
 node_modules/
